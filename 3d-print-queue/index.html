@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School 3D Print Queue</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="nb"><span class="bn">MAKER</span><span class="b">School Queue: OPEN</span></div>
+  <div class="nl">
+    <a href="#quote">Instant Quote</a>
+    <a href="#cad">Custom CAD</a>
+    <a href="#catalog">School Catalog</a>
+    <a href="#track">Track Print</a>
+    <button class="nbtn" id="adminBtn">&#9881; Admin</button>
+    <button class="nbtn" id="cartBtn">&#128726; Cart <span class="bc" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <h1>Custom 3D Prints for School, Quoted & Sent Straight to <span>My Phone</span></h1>
+    <div class="hsteps">
+      <span class="s">1. Upload or Pick a Model</span>
+      <span class="s">2. Pick Color &amp; Strength</span>
+      <span class="s">3. Send Order to My Phone</span>
+    </div>
+    <div class="hbtns">
+      <a href="#quote" class="bp">Price a Custom Print</a>
+      <a href="#catalog" class="bs">Browse Cool Prints</a>
+    </div>
+  </div>
+  <div class="vw">
+    <canvas id="previewCanvas"></canvas>
+    <div class="sws" id="swatches"></div>
+    <div class="vc">
+      <button id="wireBtn">&#9638; Wireframe</button>
+      <button id="resetBtn">&#8634; Reset View</button>
+    </div>
+  </div>
+</section>
+
+<section id="quote">
+  <h2 class="stitle">Instant 3D Print Quote</h2>
+  <p class="ssub">Upload your STL or pick a sample model to get an instant price estimate.</p>
+  <div class="cg c2">
+    <div class="card">
+      <div class="dz" id="dropZone">
+        <strong>&#128230; Drop your .STL file here</strong>
+        <p>or click to browse</p>
+        <input type="file" id="fileInput" accept=".stl,.obj" style="display:none">
+      </div>
+      <div class="sb">
+        <button data-sample="dragon">&#128012; Fidget Dragon (42cm3)</button>
+        <button data-sample="phone">&#128241; Phone Stand (30cm3)</button>
+        <button data-sample="hook">&#128212; Locker Hook (18cm3)</button>
+        <button data-sample="keychain">&#127992; Keychain (10cm3)</button>
+      </div>
+      <div class="fg" style="margin-top:16px">
+        <label>Scale: <span class="rv" id="scaleVal">100%</span></label>
+        <div class="rw"><input type="range" id="scaleSlider" min="50" max="200" value="100"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="fg">
+        <label>Material</label>
+        <select id="material">
+          <option value="pla">PLA+ Standard ($0.06/g) - Best for fidgets, models &amp; school projects</option>
+          <option value="petg">PETG Tough ($0.09/g) - Stronger &amp; heat-resistant</option>
+          <option value="tpu">TPU Flexible ($0.12/g) - Bendy rubber-like material</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Strength / Infill: <span class="rv" id="infillVal">30%</span></label>
+        <div class="rw"><input type="range" id="infillSlider" min="15" max="100" value="30" step="5"></div>
+      </div>
+      <div class="fg">
+        <label>Quality</label>
+        <select id="quality">
+          <option value="0.28">0.28mm Fast</option>
+          <option value="0.20" selected>0.20mm Standard</option>
+          <option value="0.12">0.12mm High Detail</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Quantity: <span class="rv" id="qtyVal">1</span></label>
+        <div class="rw"><input type="range" id="qtySlider" min="1" max="20" value="1"></div>
+      </div>
+      <div class="fg">
+        <label>Priority</label>
+        <select id="priority">
+          <option value="normal">Normal School Queue</option>
+          <option value="urgent">Need It Tomorrow (+50%)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="price-card" id="priceCard">
+    <div class="pr"><span>Estimated Weight</span><span id="pWeight">0 g</span></div>
+    <div class="pr"><span>Print Time</span><span id="pTime">0 hrs</span></div>
+    <div class="pr"><span>Material Cost</span><span id="pMat">$0.00</span></div>
+    <div class="pr"><span>Setup Fee</span><span>$2.00</span></div>
+    <div class="pr total"><span>Estimated Total (AUD $)</span><span id="pTotal">$2.00</span></div>
+    <p class="pn">No online payment - pay in cash/in person at school or arrange directly via message.</p>
+    <button class="bp" id="addToCart" style="width:100%;margin-top:12px">Add to My Print Order</button>
+  </div>
+</section>
+
+<section id="cad">
+  <h2 class="stitle">Need It Designed?</h2>
+  <p class="ssub">Describe what you need and I will design it for you.</p>
+  <div class="cg c2">
+    <div class="card">
+      <div class="fg">
+        <label>Complexity Level</label>
+        <select id="cadComplex">
+          <option value="3">Simple Keychain / Nameplate ($3)</option>
+          <option value="8">Replacement Clip / Stand ($8)</option>
+          <option value="15">Custom Project Model ($15)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Upload Reference Sketch / Photo</label>
+        <div class="dz" id="cadDrop" style="padding:20px"><p>Drop image here</p><input type="file" id="cadFileInput" accept="image/*" style="display:none"></div>
+        <div id="cadPreview" style="margin-top:8px"></div>
+      </div>
+      <div class="fg">
+        <label>Size &amp; Description Notes</label>
+        <textarea id="cadNotes" placeholder="Describe dimensions, purpose, any special requirements..."></textarea>
+      </div>
+      <button class="bp" id="addCADBtn">Add Design Request to Order</button>
+    </div>
+    <div class="card" id="cadPreviewCard">
+      <h3 style="margin-bottom:12px">Design Preview</h3>
+      <canvas id="cadCanvas" width="400" height="400" style="width:100%;background:var(--bg);border-radius:8px"></canvas>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <h2 class="stitle">Ready-to-Print School Catalog</h2>
+  <p class="ssub">Browse popular items - customize in the calculator or quick add to your order.</p>
+  <div class="flt" id="catFilters">
+    <button data-cat="all" class="active">All</button>
+    <button data-cat="fidget">Fidgets</button>
+    <button data-cat="keychain">Keychains</button>
+    <button data-cat="tech">Tech &amp; Desk</button>
+    <button data-cat="school">School Hacks</button>
+  </div>
+  <div class="cg c4" id="catGrid"></div>
+</section>
+
+<div class="do" id="drawerOverlay"></div>
+<div class="dr" id="orderDrawer">
+  <div class="dh"><h2>Send Order to My Phone</h2><button class="dc" id="closeDrawer">&times;</button></div>
+  <div class="db">
+    <div id="cartList"></div>
+    <div class="fg" style="margin-top:16px">
+      <label>Your Name / Nickname *</label>
+      <input type="text" id="sName" placeholder="e.g. Alex from Year 10B">
+    </div>
+    <div class="fg">
+      <label>Year Level / Class</label>
+      <input type="text" id="sClass" placeholder="e.g. Year 10 / 10B">
+    </div>
+    <div class="fg">
+      <label>How to Reach You (IG / Snap / Phone)</label>
+      <input type="text" id="sContact" placeholder="@username or 04XX XXX XXX">
+    </div>
+    <div class="fg">
+      <label>School Meetup Preference</label>
+      <select id="sMeetup">
+        <option value="Before School">Before School</option>
+        <option value="Recess / Morning Tea">Recess / Morning Tea</option>
+        <option value="Lunchtime" selected>Lunchtime</option>
+        <option value="After School">After School</option>
+      </select>
+    </div>
+    <div class="fg">
+      <label>Optional Note</label>
+      <textarea id="sNote" placeholder="Any special instructions..."></textarea>
+    </div>
+  </div>
+  <div class="df">
+    <div class="fg"><label>Print Ticket Preview</label><div class="mp" id="msgPreview"></div></div>
+    <div class="mb">
+      <button class="ms" id="smsBtn">&#128222; Send SMS</button>
+      <button class="mw" id="waBtn">&#128172; WhatsApp</button>
+      <button class="mc" id="copyBtn">&#128203; Copy</button>
+    </div>
+  </div>
+</div>
+
+<div class="mo" id="trackModal">
+  <div class="md">
+    <h2>Track My Print</h2>
+    <div class="fg"><label>Enter Order ID (e.g. SCH-402)</label><input type="text" id="trackId" placeholder="SCH-402"></div>
+    <button class="bp" id="trackBtn" style="margin-bottom:16px">Look Up</button>
+    <div id="trackResult"></div>
+    <button class="bs" id="closeTrack" style="margin-top:12px">Close</button>
+  </div>
+</div>
+
+<div class="mo" id="adminModal">
+  <div class="md">
+    <h2>Maker Admin Panel</h2>
+    <div class="pin" id="pinArea">
+      <input type="password" maxlength="1" data-i="0">
+      <input type="password" maxlength="1" data-i="1">
+      <input type="password" maxlength="1" data-i="2">
+      <input type="password" maxlength="1" data-i="3">
+    </div>
+    <div class="ap" id="adminPanel">
+      <h3 style="margin-bottom:12px">Manage Orders</h3>
+      <div id="adminOrders"></div>
+      <h3 style="margin:16px 0 12px">Filament Rates ($/g)</h3>
+      <div class="ar"><label>PLA+</label><input type="number" id="ratePla" step="0.01"></div>
+      <div class="ar"><label>PETG</label><input type="number" id="ratePetg" step="0.01"></div>
+      <div class="ar"><label>TPU</label><input type="number" id="rateTpu" step="0.01"></div>
+      <button class="bp" id="saveRates" style="margin-top:12px;width:100%">Save Rates</button>
+      <button class="bs" id="closeAdmin" style="margin-top:8px;width:100%">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="tst" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
